@@ -18,6 +18,9 @@ class Specialty(models.Model):
 
     def __str__(self):
         return f"{self.spec_code} {self.name}"
+    
+    def get_disciplines(self):
+        return [d.strip() for d in self.disciplines.split(",")]
 
 class Teacher(models.Model):
     name = models.CharField(max_length=50)
@@ -27,3 +30,11 @@ class Teacher(models.Model):
 
     def __str__(self):
         return f"{self.academic_position} {self.name}"
+    
+class HomePage(models.Model):
+    title = models.CharField(max_length=255, default="Факультет економічних наук")
+    content = models.TextField()
+    contacts = models.TextField()
+
+    def __str__(self):
+        return self.title

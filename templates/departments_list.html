@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Кафедри</h1>
+<ul>
+{% for dep in departments %}
+    <li>
+        <a href="{% url 'department_detail' dep.pk %}">{{ dep.name }}</a><br>
+        <strong>Завідувач:</strong> {{ dep.head }}<br>
+
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

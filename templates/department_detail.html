@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ department.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ department.name }}</h1>
+
+<p><strong>Завідувач кафедри:</strong> {{ department.head }}</p>
+
+<p><a href="{% url 'departments_list' %}">Повернутись до списку кафедр</a></p>
+{% endblock %}
