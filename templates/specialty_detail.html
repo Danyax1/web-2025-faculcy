@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ specialty.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ specialty.spec_code }} {{ specialty.name }} </h1>
+
+<p>{{ specialty.description }}</p>
+
+<h3>Координатор набору</h3>
+<p>
+    <strong>{{ specialty.coordinator_name }}</strong><br>
+    Контакти: {{ specialty.phone_num_coordinator }}
+</p>
+
+<h3>Дисципліни</h3>
+<ul>
+    {% for subject in specialty.get_disciplines %}
+        <li>{{ subject }}</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'specialties_list' %}">Повернутись до списку спеціальностей</a></p>
+{% endblock %}

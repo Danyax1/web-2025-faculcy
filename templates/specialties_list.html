@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Спеціальності</h1>
+<ul>
+{% for specialty in specialties %}
+    <li>
+        <hr>
+        <a href="{% url  'specialty_detail' specialty.pk %}">{{ specialty.spec_code }} {{ specialty.name }}</a> 
+        <br>
+        {{ specialty.description }}
+        <br>
+        <strong>Координатор:</strong> {{ specialty.coordinator_name }} <br> {{ specialty.phone_num_coordinator }}
+
+        <hr>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
